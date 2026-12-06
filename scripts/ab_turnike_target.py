@@ -2,6 +2,8 @@
 
 import importlib.util
 import json
+import os
+from pathlib import Path
 import random
 import sys
 import time
@@ -12,10 +14,14 @@ KAYIT = sys.argv[1]
 N = int(sys.argv[2])
 CIKTI = sys.argv[3]
 
-spec = importlib.util.spec_from_file_location("ts", "/home/berkay/Projeler/Reflex/reflex/turnike_server.py")
+_SERVER_PATH = Path(__file__).resolve().parent.parent / "reflex" / "turnike_server.py"
+spec = importlib.util.spec_from_file_location("ts", str(_SERVER_PATH))
 ts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ts)
-eng = ts.TurnikeWeb2Engine(model_path="/home/berkay/modeller/turnike-4b-web2-fp8", done_engeli=0.0)
+eng = ts.TurnikeWeb2Engine(
+    model_path=os.environ.get("TURNIKE_MODEL_PATH", ts.DEFAULT_MODEL_PATH),
+    done_engeli=0.0,
+)
 DEV = eng.device
 
 

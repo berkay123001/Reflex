@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/media/banner.webp" alt="Reflex: a cheap, honest browser agent on Meta's Muse Spark" width="100%">
+  <img src="docs/assets/reflex-hero.svg" alt="Reflex — Autonomous Chromium CDP Browser Agent with Code-Enforced Guardrails" width="100%">
 </p>
 
 <p align="center">
-  <a href="reports/online_mind2web_full300/"><img src="https://img.shields.io/badge/Online--Mind2Web-70%25_of_reachable_%C2%B7_54%25_of_all_300-34D399?style=flat-square" alt="Online-Mind2Web: 70% of reachable tasks, 54% of all 300"></a>
-  <img src="https://img.shields.io/badge/cost-under_1%C2%A2_per_task-4C8DFF?style=flat-square" alt="Cost: under 1 cent per task">
-  <img src="https://img.shields.io/badge/made--up_results_on_blocked_sites-0_of_67-FBBF24?style=flat-square" alt="Made-up results on blocked sites: 0 of 67">
-  <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="MIT license"></a>
+  <a href="reports/online_mind2web_full300/"><img src="https://img.shields.io/badge/Online--Mind2Web-70%25_reachable_%C2%B7_54%25_of_300-46C285?style=flat-square" alt="Online-Mind2Web: 70% of reachable tasks, 54% of all 300"></a>
+  <img src="https://img.shields.io/badge/cost-under_1%C2%A2_per_task-38BDF8?style=flat-square" alt="Cost: under 1 cent per task">
+  <img src="https://img.shields.io/badge/made--up_on_blocked_sites-0_of_67-F0AE1C?style=flat-square" alt="Made-up results on blocked sites: 0 of 67">
+  <img src="https://img.shields.io/badge/python-3.12%2B-58A6FF?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-9BA3AE?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -59,25 +59,11 @@ You give Reflex a website and a goal in plain language, for example *"find the m
 
 ## How it works
 
-```
- goal ──▶ Muse Spark 1.3 plans a short task ledger (subgoals, findings with source URLs)
-            │
-            ▼
- ┌─▶ observe page ── snapshot.js + accessibility tree + iframes + open shadow roots
- │          │        (numbered elements; page text wrapped as untrusted data)
- │          ▼
- │   Muse Spark 1.3 picks ONE action  (click / type / select / scroll / go to URL / finish)
- │          │
- │          ▼
- │   guards in code ── stay on the task website, loop and oscillation detection,
- │          │          blocked-domain detection, confirm irreversible actions
- │          ▼
- └── act + verify (did the page, URL or element state change?)
-            │  finish
-            ▼
-   Muse Spark Open checks the answer against every requirement of the task
-   ── pass: answer shown · fail: agent sent back once with the unmet requirements
-```
+<p align="center">
+  <img src="docs/assets/reflex-architecture.svg" alt="Reflex Execution Loop and Code-Enforced Guardrails" width="100%">
+</p>
+
+Each step runs a tight **observe → decide → guard + act → verify** loop over real Chromium DevTools Protocol (CDP): `snapshot.js` plus the accessibility tree (including iframes, open shadow roots, modal overlays, and off-screen form values) wraps page text as untrusted data; `muse-spark-1.3-contributor` updates the task ledger and picks one action; code-enforced guards validate site origin, irreversible actions, user-supplied PII, and three-layer step progress; and `meta-models/muse-spark-open-1026` checks every final answer against every task requirement before display (sending the agent back at most once).
 
 Each guard came from a failure we observed and was measured before and after:
 
@@ -88,6 +74,10 @@ Each guard came from a failure we observed and was measured before and after:
 ## Results
 
 **On all 300 [Online-Mind2Web](https://arxiv.org/abs/2504.01382) tasks on live websites, Reflex solved 162 (54%). 67 of the sites refused our network before the agent could work (Cloudflare and bot checks, geo-blocks, dead hosts); on the 233 it could reach, it solved 70%, for under one cent per task and a median of one minute.** The benchmark paper reports OpenAI Operator 61.3%, Claude Computer Use 3.7 56.3% and Browser Use 30.0% on all 300 tasks, judged by humans. Our numbers come from one run, judged by Claude, from a network where several US sites block access, so read the comparison as rough. **On the 67 blocked sites, Reflex never presented a made-up result.**
+
+<p align="center">
+  <img src="docs/assets/reflex-benchmark.svg" alt="Reflex Online-Mind2Web Full 300-Task Verified Telemetry" width="100%">
+</p>
 
 | Online-Mind2Web, all 300 tasks, one run, max 40 steps | Reflex (Muse Spark 1.3) |
 |---|---|

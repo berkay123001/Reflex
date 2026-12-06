@@ -1,6 +1,6 @@
 """Standalone Local Turnike-4B-Web2-FP8 Server for Reflex (`POST /v1/systemone`).
 
-Serves `/home/berkay/modeller/turnike-4b-web2-fp8` on `http://127.0.0.1:8794/v1/systemone` with:
+Serves a local Turnike checkpoint (`TURNIKE_MODEL_PATH`) on `http://127.0.0.1:8794/v1/systemone` with:
 - Single-token symbol readout (62 symbols x H in FP32, vision tower & 248k lm_head freed)
 - `<= 60` option cap per question (avoids multi-pass tournament elimination)
 - Two-stage inference (`iki_asama=True`: first `operation`, then `{chosen_op}_target`)
@@ -37,7 +37,7 @@ except ImportError:
     AutoTokenizer = None  # type: ignore[assignment]
     Qwen3_5ForConditionalGeneration = None  # type: ignore[assignment]
 
-DEFAULT_MODEL_PATH = os.environ.get("TURNIKE_MODEL_PATH", "/home/berkay/modeller/turnike-4b-web2-fp8")
+DEFAULT_MODEL_PATH = os.environ.get("TURNIKE_MODEL_PATH", "models/turnike-4b-web2-fp8")
 DEFAULT_MAX_LENGTH = 8192
 MAX_OPTIONS = 60
 
